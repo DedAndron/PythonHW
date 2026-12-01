@@ -1,0 +1,27 @@
+{% extends 'cabinet/base.html' %}
+
+{% block title %}Website Rules | Personal Cabinet{% endblock %}
+
+{% block content %}
+
+<h1 class="h2">Website Rules</h1>
+
+<p class="text-body-secondary">
+    Before using this website, please read and accept the rules.
+</p>
+
+<ul class="list-group list-group-flush mb-4">
+    <li class="list-group-item">Use the website responsibly.</li>
+    <li class="list-group-item">Do not attempt to disrupt the website.</li>
+    <li class="list-group-item">Respect other users.</li>
+</ul>
+
+<form method="post" class="mt-3">
+    {% csrf_token %}
+
+    <button type="submit" class="btn btn-success">
+        Accept Rules
+    </button>
+</form>
+
+{% endblock %}

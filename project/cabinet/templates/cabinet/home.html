@@ -1,0 +1,64 @@
+{% extends 'cabinet/base.html' %}
+
+{% block title %}Home | Personal Cabinet{% endblock %}
+
+{% block content %}
+
+<div class="row g-4">
+    <div class="col-12">
+        <h1 class="h2 mb-0">Home</h1>
+    </div>
+
+    <div class="col-12 col-lg-7">
+        <section class="card h-100">
+            <div class="card-body">
+                <h2 class="h4 card-title">Your profile</h2>
+
+                {% if username %}
+                    <p class="card-text mt-3">
+                        Welcome, <strong>{{ username }}</strong>! Glad to see you again.
+                    </p>
+                    <a href="{% url 'delete_name' %}" class="btn btn-outline-danger">
+                        Delete name
+                    </a>
+                {% else %}
+                    <form method="post" class="mt-3">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Enter your name</label>
+                            <input type="text" id="name" name="name"
+                                   class="form-control" placeholder="Your name" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save</button>
+                    </form>
+                {% endif %}
+            </div>
+        </section>
+    </div>
+
+    <div class="col-12 col-lg-5">
+        <section class="card h-100">
+            <div class="card-body">
+                <h2 class="h4 card-title">Interface settings</h2>
+                <form method="post" action="{% url 'change_theme' %}" class="mt-3">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="theme" class="form-label">Theme</label>
+                        <select id="theme" name="theme" class="form-select">
+                            {% if theme == "light" %}
+                                <option value="light" selected>Light</option>
+                                <option value="dark">Dark</option>
+                            {% else %}
+                                <option value="light">Light</option>
+                                <option value="dark" selected>Dark</option>
+                            {% endif %}
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Apply</button>
+                </form>
+            </div>
+        </section>
+    </div>
+</div>
+
+{% endblock %}
